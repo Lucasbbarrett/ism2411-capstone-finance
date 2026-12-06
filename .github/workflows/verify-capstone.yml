@@ -1,0 +1,43 @@
+name: Verify finance capstone
+on:
+  push:
+    paths:
+      - capstone_lucas_barrett.py
+      - data/capstone_finance.csv
+      - .github/workflows/verify-capstone.yml
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install 'pandas>=2,<4' 'matplotlib>=3.7,<4' 'reportlab>=4,<5' pypdfium2
+      - run: python capstone_lucas_barrett.py
+      - name: Verify and render report
+        run: |
+          mkdir verification
+          python - <<'PY'
+          from pathlib import Path
+          import pandas as pd
+          import pypdfium2 as pdfium
+          data = pd.read_csv('data/clean_data.csv')
+          assert len(data) == data.loan_id.nunique() == 4960
+          assert len(list(Path('charts').glob('*.png'))) == 3
+          pdf = pdfium.PdfDocument('finance_capstone_report.pdf')
+          assert len(pdf) == 2, f'Expected two pages, got {len(pdf)}'
+          for index, page in enumerate(pdf, 1):
+              page.render(scale=1.2).to_pil().save(f'verification/report-page-{index}.png')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: finance-capstone-build
+          path: |
+            data/clean_data.csv
+            charts/*.png
+            finance_capstone_report.pdf
+            verification/*.png
+          if-no-files-found: error
