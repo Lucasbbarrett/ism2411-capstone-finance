@@ -12,7 +12,7 @@ Hi, I’m Lucas Barrett. For my capstone, I looked at a small-business loan port
 
 ## Walk through the main result
 
-*Open [Chart 3](charts/03_rates_and_losses.png). Point to the under-650 band and then the 750-and-up band.*
+*Open Chart 3, `03_rates_and_losses.png`. Point to the under-650 band and then the 750-and-up band.*
 
 The main question I wanted to answer was whether higher interest rates on riskier loans cover the losses when borrowers default.
 
@@ -22,11 +22,11 @@ For borrowers with scores under 650, the average annual interest rate was 13.11 
 
 For borrowers with scores of 750 or higher, the average rate was about 7.24 percent, and the bank lost 9 dollars and 12 cents per 100 dollars lent. So the lower-score group had a higher stated rate and still lost more than three times as much per dollar lent.
 
-I used only loans that had already been paid off or had defaulted. Current and late loans could still go either way, so I wanted to compare loans where the final outcome was already known.
+I used only loans that had already been paid off or had defaulted. Current and late loans could still go either way, so I compared only loans where the final outcome was known. In that same group of resolved loans, 60.8 percent of the under-650 loans defaulted, compared with 16.4 percent in the 750-and-up band. That helps explain why losses were so much larger in the lowest score group.
 
 ## Mention one other finding
 
-*Show [Chart 2](charts/02_profit_by_industry.png) and point to Restaurants and Technology.*
+*Show Chart 2, `02_profit_by_industry.png`, and point to Restaurants and Technology.*
 
 I also compared profit across industries using all 4,960 loans. Restaurants showed the biggest loss, at about 4.61 million dollars across 688 loans. Technology was the most profitable in the snapshot, at about 1.97 million dollars across 609 loans. That tells me where I’d begin looking more closely.
 
