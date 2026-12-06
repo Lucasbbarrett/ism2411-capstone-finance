@@ -9,6 +9,8 @@
 3. Run `python capstone_lucas_barrett.py`.
 4. Open the three PNG charts, `data/clean_data.csv`, and `finance_capstone_report.pdf`.
 
+The [verified build archive](https://github.com/Lucasbbarrett/ism2411-capstone-finance/actions/runs/47704894865/artifacts/16010359474) contains the generated PDF, the three PNGs, and the cleaned CSV.
+
 ## AI disclosure
 
 ChatGPT drafted the Python analysis, generated the charts and report, and drafted presentation notes.
